@@ -1,13 +1,12 @@
 package net.yiran.morerequirement;
 
 import com.mojang.logging.LogUtils;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
 import net.yiran.morerequirement.craftefffect.CustomCraftingEffectOutcome;
 import net.yiran.morerequirement.data.MRDataManager;
 import net.yiran.morerequirement.data.MRUpdateDataPacket;
@@ -19,7 +18,6 @@ import se.mickelus.mutil.network.PacketHandler;
 import se.mickelus.tetra.craftingeffect.CraftingEffectRegistry;
 import se.mickelus.tetra.module.schematic.requirement.CraftingRequirementDeserializer;
 
-@SuppressWarnings("removal")
 @Mod(MoreRequirement.MODID)
 public class MoreRequirement {
     public static final String MODID = "morerequirement";
@@ -27,14 +25,16 @@ public class MoreRequirement {
     public static IEventBus ModEventBus;
     public static PacketHandler NETWORK;
 
-    public MoreRequirement() {
-        ModEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public MoreRequirement(IEventBus modEventBus) {
+        ModEventBus = modEventBus;
         ModEventBus.addListener(this::commonSetup);
         NETWORK = new PacketHandler(MODID, "data", "1");
+        NETWORK.registerPacket(MRUpdateDataPacket.class, MRUpdateDataPacket::new);
+        ModEventBus.addListener(NETWORK::register);
         if (FMLEnvironment.dist == Dist.CLIENT) {
             MyStatRegistry.init();
         }
-        MinecraftForge.EVENT_BUS.register(MRDataManager.instance);
+        NeoForge.EVENT_BUS.register(MRDataManager.instance);
     }
 
     public static void onModLoaded() {
@@ -70,7 +70,6 @@ public class MoreRequirement {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(MoreRequirement::onModLoaded);
-        NETWORK.registerPacket(MRUpdateDataPacket.class, MRUpdateDataPacket::new);
     }
 
 }

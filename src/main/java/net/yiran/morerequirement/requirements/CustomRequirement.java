@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ToolAction;
+import net.neoforged.neoforge.common.ItemAbility;
 import se.mickelus.tetra.craftingeffect.condition.CraftingEffectCondition;
 import se.mickelus.tetra.module.schematic.CraftingContext;
 import se.mickelus.tetra.module.schematic.UpgradeSchematic;
@@ -30,7 +30,7 @@ public class CustomRequirement implements CraftingRequirement, CraftingEffectCon
     }
 
     @Override
-    public boolean test(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] materials, Map<ToolAction, Integer> tools, UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
+    public boolean test(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] materials, Map<ItemAbility, Integer> tools, UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
         return CEFunctions.getOrDefault(key, CE_DEFAULT).test(new CEContext(unlocks, upgradedStack, slot, isReplacing, player, materials, tools, schematic, world, pos, blockState));
     }
 
@@ -60,7 +60,7 @@ public class CustomRequirement implements CraftingRequirement, CraftingEffectCon
     }
 
     public record CEContext(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing,
-                            Player player, ItemStack[] materials, Map<ToolAction, Integer> tools,
+                            Player player, ItemStack[] materials, Map<ItemAbility, Integer> tools,
                             UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
     }
 }

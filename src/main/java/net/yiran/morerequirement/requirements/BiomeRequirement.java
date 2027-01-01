@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ToolAction;
+import net.neoforged.neoforge.common.ItemAbility;
 import se.mickelus.tetra.craftingeffect.condition.CraftingEffectCondition;
 import se.mickelus.tetra.module.schematic.CraftingContext;
 import se.mickelus.tetra.module.schematic.UpgradeSchematic;
@@ -24,8 +24,8 @@ public class BiomeRequirement implements CraftingRequirement, CraftingEffectCond
     public ResourceLocation biome;
 
     @Override
-    public boolean test(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] materials, Map<ToolAction, Integer> tools, UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
-        Biome biome1 = world.getBiome(pos).get();
+    public boolean test(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] materials, Map<ItemAbility, Integer> tools, UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
+        Biome biome1 = world.getBiome(pos).value();
         return Objects.equals(world.registryAccess().registryOrThrow(Registries.BIOME).getKey(biome1), biome);
     }
 
@@ -35,7 +35,7 @@ public class BiomeRequirement implements CraftingRequirement, CraftingEffectCond
         if (level == null) return false;
         BlockPos pos = cxt.pos;
         if (pos == null) return false;
-        Biome biome1 = level.getBiome(pos).get();
+        Biome biome1 = level.getBiome(pos).value();
         return Objects.equals(level.registryAccess().registryOrThrow(Registries.BIOME).getKey(biome1), biome);
     }
 

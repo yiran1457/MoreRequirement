@@ -1,6 +1,7 @@
 package net.yiran.morerequirement.requirements;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
@@ -9,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ToolAction;
+import net.neoforged.neoforge.common.ItemAbility;
 import se.mickelus.tetra.craftingeffect.condition.CraftingEffectCondition;
 import se.mickelus.tetra.module.schematic.CraftingContext;
 import se.mickelus.tetra.module.schematic.UpgradeSchematic;
@@ -25,8 +26,8 @@ public class PotionEffectRequirement implements CraftingRequirement, CraftingEff
     public int amplifier = 0;
 
     @Override
-    public boolean test(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] materials, Map<ToolAction, Integer> tools, UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
-        MobEffectInstance mobEffectInstance = player.getEffect(effect);
+    public boolean test(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] materials, Map<ItemAbility, Integer> tools, UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
+        MobEffectInstance mobEffectInstance = player.getEffect(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect));
         return mobEffectInstance != null && mobEffectInstance.getAmplifier() >= amplifier && mobEffectInstance.getDuration() >= duration;
     }
 
@@ -34,7 +35,7 @@ public class PotionEffectRequirement implements CraftingRequirement, CraftingEff
     public boolean test(CraftingContext cxt) {
         Player player = cxt.player;
         if (player == null) return false;
-        MobEffectInstance mobEffectInstance = player.getEffect(effect);
+        MobEffectInstance mobEffectInstance = player.getEffect(BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect));
         return mobEffectInstance != null && mobEffectInstance.getAmplifier() >= amplifier && mobEffectInstance.getDuration() >= duration;
     }
 

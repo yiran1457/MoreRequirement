@@ -1,6 +1,5 @@
 package net.yiran.morerequirement.requirements;
 
-import net.minecraft.advancements.AdvancementList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -10,7 +9,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ToolAction;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.ItemAbility;
 import se.mickelus.tetra.craftingeffect.condition.CraftingEffectCondition;
 import se.mickelus.tetra.module.schematic.CraftingContext;
 import se.mickelus.tetra.module.schematic.UpgradeSchematic;
@@ -24,18 +25,21 @@ public class AdvancementRequirement implements CraftingRequirement, CraftingEffe
     public ResourceLocation advancement;
 
     @Override
-    public boolean test(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] materials, Map<ToolAction, Integer> tools, UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
+    public boolean test(ResourceLocation[] unlocks, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] materials, Map<ItemAbility, Integer> tools, UpgradeSchematic schematic, Level world, BlockPos pos, BlockState blockState) {
+        return test(player);
+    }
+
+    private boolean test(Player player) {
         if (player instanceof ServerPlayer serverPlayer) {
-            return serverPlayer.getAdvancements().getOrStartProgress(serverPlayer.getServer().getAdvancements().getAdvancement(advancement)).isDone();
-        } else {
-            return Minecraft.getInstance().getConnection().getAdvancements().getAdvancements().get(advancement) != null;
+            var holder = serverPlayer.getServer().getAdvancements().get(advancement);
+            return holder != null && serverPlayer.getAdvancements().getOrStartProgress(holder).isDone();
         }
+        return FMLEnvironment.dist == Dist.CLIENT && Minecraft.getInstance().getConnection().getAdvancements().get(advancement) != null;
     }
 
     @Override
     public boolean test(CraftingContext cxt) {
-        AdvancementList advancements = Minecraft.getInstance().getConnection().getAdvancements().getAdvancements();
-        return advancements.get(advancement) != null;
+        return test(cxt.player);
     }
 
     @Nullable

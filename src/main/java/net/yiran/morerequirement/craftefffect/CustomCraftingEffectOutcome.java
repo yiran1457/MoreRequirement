@@ -6,7 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ToolAction;
+import net.neoforged.neoforge.common.ItemAbility;
 import se.mickelus.tetra.craftingeffect.outcome.CraftingEffectOutcome;
 import se.mickelus.tetra.module.schematic.UpgradeSchematic;
 
@@ -24,8 +24,8 @@ public class CustomCraftingEffectOutcome implements CraftingEffectOutcome {
     }
 
     @Override
-    public boolean apply(ResourceLocation[] unlockedEffects, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] preMaterials, Map<ToolAction, Integer> tools, Level world, UpgradeSchematic schematic, BlockPos pos, BlockState blockState, boolean consumeResources, ItemStack[] postMaterials) {
-        Functions.getOrDefault(key, DEFAULT).test(new Context(unlockedEffects, upgradedStack, slot, isReplacing, player, preMaterials, tools, world, schematic, pos, blockState, consumeResources, postMaterials));
+    public boolean apply(ResourceLocation[] unlockedEffects, ItemStack upgradedStack, String slot, boolean isReplacing, Player player, ItemStack[] preMaterials, Map<ItemAbility, Integer> tools, Level world, UpgradeSchematic schematic, BlockPos pos, BlockState blockState, boolean consumeResources, ItemStack[] postMaterials, float severity) {
+        Functions.getOrDefault(key, DEFAULT).test(new Context(unlockedEffects, upgradedStack, slot, isReplacing, player, preMaterials, tools, world, schematic, pos, blockState, consumeResources, postMaterials, severity));
         return true;
     }
 
@@ -34,8 +34,8 @@ public class CustomCraftingEffectOutcome implements CraftingEffectOutcome {
     }
 
     public record Context(ResourceLocation[] unlockedEffects, ItemStack upgradedStack, String slot, boolean isReplacing,
-                          Player player, ItemStack[] preMaterials, Map<ToolAction, Integer> tools, Level world,
+                          Player player, ItemStack[] preMaterials, Map<ItemAbility, Integer> tools, Level world,
                           UpgradeSchematic schematic, BlockPos pos, BlockState blockState, boolean consumeResources,
-                          ItemStack[] postMaterials) {
+                          ItemStack[] postMaterials, float severity) {
     }
 }

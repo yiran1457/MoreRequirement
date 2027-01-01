@@ -1,12 +1,12 @@
 package net.yiran.morerequirement.sorter;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
 import se.mickelus.tetra.gui.stats.getter.IStatGetter;
 
 import java.util.Arrays;
@@ -20,12 +20,12 @@ public class StatGetterItem implements IStatGetter {
         this.stat = stat;
         if (items != null) {
             this.items = Arrays.stream(items)
-                    .map(ResourceLocation::new)
-                    .map(ForgeRegistries.ITEMS::getValue)
+                    .map(ResourceLocation::parse)
+                    .map(BuiltInRegistries.ITEM::get)
                     .toArray(Item[]::new);
         }
         if (tag != null) {
-            this.tag = ItemTags.create(new ResourceLocation(tag));
+            this.tag = ItemTags.create(ResourceLocation.parse(tag));
         }
     }
 
